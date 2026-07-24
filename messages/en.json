@@ -1,0 +1,238 @@
+{
+  "metadata": {
+    "title": "PRD Builder — Build a World-Class PRD",
+    "description": "Answer 10 categories of questions, guided by an expert PRD agent, and download a PRD.md ready to start building."
+  },
+  "ui": {
+    "badge": "PRD BUILDER",
+    "h1": "Build a World-Class PRD",
+    "whatTitle": "What is a PRD?",
+    "p1": "A PRD (Product Requirements Document) defines what you're going to build, for whom, and why — before writing a single line of code.",
+    "p2": "It matters because it aligns the entire team (and now AI agents too) on the same goal and prevents building unplanned things.",
+    "p3": "Unlike a traditional PRD written for a human to implement, one for AI is designed so an agent can reason, decide, and generate consistent code for weeks.",
+    "highlightLine1": "Not a specification.",
+    "highlightLine2": "The permanent context of the project.",
+    "p4": "The goal is not to describe every screen or button, but to give the agent enough context to make correct decisions even when the user isn't present. Implementation, architecture, and UI can evolve — the PRD should be stable over time.",
+    "productNameLabel": "Product name",
+    "productNamePlaceholder": "e.g. FocusList",
+    "pctCompleted": "{pct}% completed ({answered}/{total})",
+    "saved": "Saved ✓",
+    "download": "Download PRD.md",
+    "reset": "Reset",
+    "askCoach": "Ask coach",
+    "footer": "PRD Builder · generates Markdown ready for GitHub / AI agent teams",
+    "confirmReset": "Delete all answers? This action cannot be undone.",
+    "toastDownloaded": "PRD.md downloaded ✓ · form reset",
+    "examplePrefix": "Example:",
+    "answerPlaceholder": "Your answer…",
+    "helpAriaLabel": "View help for this question",
+    "closeChat": "Close chat"
+  },
+  "chat": {
+    "title": "PRD Coach",
+    "greeting": "Hi, I'm your PRD coach. Focus on any form question and ask me anything — I'll give you context on that specific question.",
+    "focusHint": "Focus on a question to provide context",
+    "placeholder": "Ask the coach…",
+    "send": "Send",
+    "errorFallback": "Unknown error consulting the agent."
+  },
+  "markdown": {
+    "untitled": "Untitled",
+    "generatedOn": "Generated with PRD Builder on {date}.",
+    "unanswered": "_(unanswered)_",
+    "openQuestions": "Open Questions",
+    "openQuestionsNote": "_(draft — review: unresolved questions that came up while filling out this PRD)_"
+  },
+  "categories": {
+    "0": {
+      "title": "Problem & Objective",
+      "sub": "What pain it solves and how success is measured",
+      "q0": {
+        "text": "What pain or friction exists today that this product solves?",
+        "help": "Describe the problem people have TODAY, before your product exists. Don't describe your solution, describe the pain.",
+        "example": "Users spend 20 minutes daily searching for events this week because info is spread across 5 different pages."
+      },
+      "q1": {
+        "text": "Who suffers this problem and how do they solve it today (workaround, another tool, or nothing)?",
+        "help": "Name who suffers the problem and what they do today to solve it, even if it's a bad or manual solution.",
+        "example": "People aged 25-45 looking for plans; today they check each venue's Instagram one by one."
+      },
+      "q2": {
+        "text": "How will you know the problem is solved? Define a concrete metric, not a feeling (\"looks good\" doesn't count).",
+        "help": "A measurable number you can track, not a subjective opinion.",
+        "example": "% of users who click \"buy ticket\" from the calendar on their first visit."
+      },
+      "q3": {
+        "text": "Why now? What changed that makes this the right moment to build it?",
+        "help": "What changed in the market, technology, or user behavior that makes this the moment.",
+        "example": "Post-pandemic demand for in-person plans grew, but there's no reliable local aggregator."
+      }
+    },
+    "1": {
+      "title": "Users & Use Cases",
+      "sub": "Concrete profiles and jobs-to-be-done",
+      "q0": {
+        "text": "Describe 1-3 concrete user profiles (role, context, technical level). Avoid \"everyone\".",
+        "help": "Give role, usage context, and technical level. The more specific, the better you decide features later.",
+        "example": "Ana, 28, freelancer, checks her phone on Fridays to plan her weekend; not technical."
+      },
+      "q1": {
+        "text": "What \"job\" (job-to-be-done) does each profile come to do with the product?",
+        "help": "Complete the phrase: \"When ___, I want to ___, so that ___\".",
+        "example": "When it's Friday, I want to see what's happening this week near me, so I can decide on a plan without searching 5 apps."
+      },
+      "q2": {
+        "text": "What frustrates them today about the alternatives they currently use?",
+        "help": "Be specific about each alternative's limitation, not just \"they're bad\".",
+        "example": "Instagram doesn't allow filtering by date or category; Eventbrite only shows events with their own ticketing."
+      }
+    },
+    "2": {
+      "title": "Scope (in / out)",
+      "sub": "What's in this version and what's explicitly not",
+      "q0": {
+        "text": "What IS in scope for this first version?",
+        "help": "Concrete list of features, not a vague objective.",
+        "example": "View weekly calendar, filter by discipline, view event details."
+      },
+      "q1": {
+        "text": "What is NOT in scope, even if it seems easy or tempting to add?",
+        "help": "Be explicit even if it sounds obvious — this is what most prevents scope creep.",
+        "example": "No ticket purchasing inside the app, only an external link to the organizer."
+      },
+      "q2": {
+        "text": "What time or budget constraint is defining this scope?",
+        "help": "Real scope is always defined by the scarcest resource: time, money, or people.",
+        "example": "MVP in 3 weeks with a single developer, $0 infrastructure budget."
+      }
+    },
+    "3": {
+      "title": "Features (MoSCoW)",
+      "sub": "Prioritized: must / should / could / won't",
+      "q0": {
+        "text": "Must have — without what does the product not make sense to launch?",
+        "help": "If this is missing, there's no product. Be austere: not everything fits here.",
+        "example": "View the list of events for the current week."
+      },
+      "q1": {
+        "text": "Should have — what's important but doesn't block launch?",
+        "help": "Improves the experience but the product works without it on day 1.",
+        "example": "Filter events by category or discipline."
+      },
+      "q2": {
+        "text": "Could have — what would be a bonus if there's time left?",
+        "help": "Real nice-to-have: if it doesn't make it in time, no problem.",
+        "example": "Save events as favorites."
+      },
+      "q3": {
+        "text": "Won't have (for now) — what's explicitly ruled out for this version?",
+        "help": "Decisions you already made NOT to build, so nobody takes them for granted.",
+        "example": "Own booking system, user login, push notifications."
+      }
+    },
+    "4": {
+      "title": "Data / Content Model",
+      "sub": "Entities, fields, and data origin",
+      "q0": {
+        "text": "What main entities does the product handle? (e.g. user, task, order)",
+        "help": "An ENTITY is a type of object you store information about — it becomes a database table (each instance is a row). Ask yourself: \"what do I need a list of?\"",
+        "example": "In an events calendar: Event, Venue, Category, Session, Artist."
+      },
+      "q1": {
+        "text": "For the most important entity, what fields or attributes does it have?",
+        "help": "An ATTRIBUTE is a specific piece of data about that entity — it becomes a column in the table.",
+        "example": "The Event entity has: title, description, start_date, venue, image, price."
+      },
+      "q2": {
+        "text": "Where does the data come from? (manual form, external API, scraping, import, AI-generated)",
+        "help": "Who writes it and how does it reach the system? There's no wrong answer, but it must be explicit because it changes the entire technical design.",
+        "example": "An admin loads it manually each week via a panel/form."
+      }
+    },
+    "5": {
+      "title": "Key Flows",
+      "sub": "The 2-3 user journeys that matter most",
+      "q0": {
+        "text": "Flow 1 — describe step by step the most important user journey.",
+        "help": "The happy path: from when the user arrives until they achieve their goal, step by step.",
+        "example": "Opens the site → sees weekly calendar → filters by music → clicks on an event → sees details → clicks \"buy\" (goes to external page)."
+      },
+      "q1": {
+        "text": "Flow 2 — describe another critical journey (can be error, cancellation, or an edge case).",
+        "help": "What happens when things don't go as expected.",
+        "example": "User searches a week with no events → sees empty state with suggestion for another date."
+      },
+      "q2": {
+        "text": "Flow 3 (optional) — is there a third relevant journey worth documenting?",
+        "help": "Only if applicable; don't force a third flow if it doesn't exist.",
+        "example": "An organizer requests to add their event to the calendar via a public form."
+      }
+    },
+    "6": {
+      "title": "Technical & Business Constraints",
+      "sub": "Budget, stack, integrations, legal compliance",
+      "q0": {
+        "text": "Are there mandatory stack, hosting, or integration requirements?",
+        "help": "Anything already decided and non-negotiable.",
+        "example": "Must be a static site on GitHub Pages, no own backend; use Supabase for data."
+      },
+      "q1": {
+        "text": "Are there budget or delivery timeline constraints?",
+        "help": "Concrete numbers, not \"as soon as possible\".",
+        "example": "$0 infrastructure budget, launch in 2 weeks."
+      },
+      "q2": {
+        "text": "Are there any legal or compliance requirements? (personal data, payments, minimum age, etc.)",
+        "help": "Think about privacy, minor's data, payment processing.",
+        "example": "If you store user emails, you need a privacy policy and unsubscribe option."
+      }
+    },
+    "7": {
+      "title": "Acceptance Criteria",
+      "sub": "How you know each feature is done and correct",
+      "q0": {
+        "text": "How do you define \"done and correct\" for the most important feature? (Given/When/Then format if applicable)",
+        "help": "Recommended format: Given [context], when [action], then [expected result].",
+        "example": "Given a user in the calendar, when they filter by \"dance\", then they only see events in that category."
+      },
+      "q1": {
+        "text": "What tests or validations must it pass before being considered production-ready?",
+        "help": "Think about performance, edge cases, and data validations.",
+        "example": "Event list loads in under 2s on mobile; the filter doesn't break if there are no results."
+      }
+    },
+    "8": {
+      "title": "Non-Goals / Known Risks",
+      "sub": "What you decided not to solve and what could go wrong",
+      "q0": {
+        "text": "What did you explicitly decide NOT to solve in this product, and why?",
+        "help": "Different from \"scope\": this is about real problems you intentionally choose to ignore.",
+        "example": "We won't solve ticket sales or payment, only redirect to the organizer."
+      },
+      "q1": {
+        "text": "What could go wrong? (technical, adoption, business, legal risk)",
+        "help": "Name the most likely or most expensive risk, not a generic list.",
+        "example": "Organizers don't update their info on time and the calendar becomes stale."
+      }
+    },
+    "9": {
+      "title": "Post-Launch Success Metrics",
+      "sub": "What you'll watch in the first week / month",
+      "q0": {
+        "text": "What will you look at in the first week to know if the product worked?",
+        "help": "Early traction metrics, not mature business metrics.",
+        "example": "Unique visits, clicks on \"buy ticket\"."
+      },
+      "q1": {
+        "text": "What will you look at in the first month?",
+        "help": "Retention or recurrence metrics.",
+        "example": "% of users who come back a second week."
+      },
+      "q2": {
+        "text": "What's the concrete number or threshold that would define success vs. failure?",
+        "help": "A number that, if not reached, would make you reconsider the product.",
+        "example": "If less than 10% of visitors click on an event in the first month, reconsider the value proposition."
+      }
+    }
+  }
+}

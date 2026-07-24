@@ -11,6 +11,9 @@ interface Props {
   onChange: (questionId: string, value: string) => void;
   onFocusQuestion: (categoryIndex: number, questionIndex: number) => void;
   onBlurQuestion: () => void;
+  examplePrefix: string;
+  answerPlaceholder: string;
+  helpAriaLabel: string;
 }
 
 export default function CategorySection({
@@ -22,6 +25,9 @@ export default function CategorySection({
   onChange,
   onFocusQuestion,
   onBlurQuestion,
+  examplePrefix,
+  answerPlaceholder,
+  helpAriaLabel,
 }: Props) {
   const answeredCount = category.questions.filter((q) => (answers[q.id] || "").trim().length > 0).length;
   const isComplete = answeredCount === category.questions.length;
@@ -65,20 +71,20 @@ export default function CategorySection({
                 <span
                   tabIndex={0}
                   role="button"
-                  aria-label="Ver ayuda para esta pregunta"
+                  aria-label={helpAriaLabel}
                   className="mt-0.5 flex h-4 w-4 flex-none cursor-help items-center justify-center rounded-full bg-border text-[11px] font-bold text-dim hover:bg-accent hover:text-[#04231a] focus:bg-accent focus:text-[#04231a] focus:outline-none"
                 >
                   ?
                 </span>
                 <div className="pointer-events-none absolute left-0 top-full z-20 mt-2 w-[min(320px,80vw)] -translate-y-1 rounded-lg border border-accentDark bg-[#1c2128] p-3 text-[12.5px] leading-relaxed opacity-0 shadow-xl transition-all group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
                   {q.help}
-                  <span className="mt-2 block italic text-accent">Ejemplo: {q.example}</span>
+                  <span className="mt-2 block italic text-accent">{examplePrefix} {q.example}</span>
                 </div>
               </div>
               <textarea
                 id={q.id}
                 value={answers[q.id] || ""}
-                placeholder="Tu respuesta…"
+                placeholder={answerPlaceholder}
                 onChange={(e) => onChange(q.id, e.target.value)}
                 onFocus={() => onFocusQuestion(categoryIndex, qi)}
                 onBlur={onBlurQuestion}
