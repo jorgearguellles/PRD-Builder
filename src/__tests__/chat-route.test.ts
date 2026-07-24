@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { buildSystemPrompt } from "@/app/api/chat/route";
+import { buildSystemPrompt } from "@/lib/chat-prompt";
 
 describe("buildSystemPrompt()", () => {
   it("returns English prompt when lang=en", () => {
