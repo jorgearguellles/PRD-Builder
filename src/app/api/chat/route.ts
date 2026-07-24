@@ -32,7 +32,7 @@ interface ChatContext {
   currentAnswer?: string;
 }
 
-function buildSystemPrompt(context: ChatContext | undefined, lang: string): string {
+export function buildSystemPrompt(context: ChatContext | undefined, lang: string): string {
   if (lang === "en") {
     return `You are a senior Product Manager, expert in writing world-class PRDs (Product Requirements Documents) for teams building software with the help of AI agents.
 
