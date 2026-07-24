@@ -1,26 +1,34 @@
-import { CATEGORIES } from "./categories";
+import { Category } from "./types";
 
-export function buildMarkdown(productName: string, answers: Record<string, string>): string {
-  const name = productName.trim() || "Sin nombre";
+interface MarkdownTranslations {
+  untitled: string;
+  generatedOn: (date: string) => string;
+  unanswered: string;
+  openQuestions: string;
+  openQuestionsNote: string;
+}
+
+export function buildMarkdown(
+  productName: string,
+  answers: Record<string, string>,
+  categories: Category[],
+  tr: MarkdownTranslations
+): string {
+  const name = productName.trim() || tr.untitled;
   const today = new Date().toISOString().slice(0, 10);
   const lines: string[] = [];
 
-  lines.push(`# PRD — ${name}`, "", `_Generado con PRD Builder el ${today}._`, "");
+  lines.push(`# PRD — ${name}`, "", `_${tr.generatedOn(today)}_`, "");
 
-  CATEGORIES.forEach((cat, ci) => {
+  categories.forEach((cat, ci) => {
     lines.push(`## ${ci + 1}. ${cat.title}`, "");
     cat.questions.forEach((q) => {
       const answer = (answers[q.id] || "").trim();
-      lines.push(`**${q.text}**`, "", answer.length ? answer : "_(sin responder)_", "");
+      lines.push(`**${q.text}**`, "", answer.length ? answer : tr.unanswered, "");
     });
   });
 
-  lines.push(
-    "## Open Questions",
-    "",
-    "_(borrador — revisar: preguntas sin resolver que surgieron durante el llenado de este PRD)_",
-    ""
-  );
+  lines.push(`## ${tr.openQuestions}`, "", tr.openQuestionsNote, "");
 
   return lines.join("\n");
 }

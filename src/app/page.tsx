@@ -1,5 +1,5 @@
-import PrdBuilder from "@/components/prd-builder/PrdBuilder";
+import { redirect } from "next/navigation";
 
-export default function Home() {
-  return <PrdBuilder />;
+export default function RootPage() {
+  redirect("/es");
 }

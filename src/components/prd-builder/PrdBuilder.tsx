@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { CATEGORIES, TOTAL_QUESTIONS } from "./categories";
+import { useTranslations, useLocale } from "next-intl";
+import { Link } from "@/i18n/navigation";
+import { getCategories, TOTAL_QUESTIONS } from "./categories";
 import { ActiveQuestion } from "./types";
 import { buildMarkdown, downloadMarkdownFile } from "./markdown";
 import { loadPersisted, clearPersisted, useDebouncedAutosave } from "./useAutosave";
@@ -9,6 +11,10 @@ import CategorySection from "./CategorySection";
 import ChatPanel from "./ChatPanel";
 
 export default function PrdBuilder() {
+  const t = useTranslations();
+  const locale = useLocale();
+  const categories = useMemo(() => getCategories((key) => t(key)), [t]);
+
   const [productName, setProductName] = useState("");
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [openCategories, setOpenCategories] = useState<Set<number>>(new Set([0]));
@@ -17,7 +23,6 @@ export default function PrdBuilder() {
   const [toast, setToast] = useState<string | null>(null);
   const [showSaved, setShowSaved] = useState(false);
 
-  // Cargar progreso guardado al montar (solo en cliente)
   useEffect(() => {
     const persisted = loadPersisted();
     if (persisted) {
@@ -69,48 +74,44 @@ export default function PrdBuilder() {
 
   function handleDownload() {
     if (!canDownload) return;
-    const md = buildMarkdown(productName, answers);
+    const md = buildMarkdown(productName, answers, categories, {
+      untitled: t("markdown.untitled"),
+      generatedOn: (date) => t("markdown.generatedOn", { date }),
+      unanswered: t("markdown.unanswered"),
+      openQuestions: t("markdown.openQuestions"),
+      openQuestionsNote: t("markdown.openQuestionsNote"),
+    });
     downloadMarkdownFile(md, "PRD.md");
     resetForm();
-    flashToast("PRD.md descargado ✓ · formulario reiniciado");
+    flashToast(t("ui.toastDownloaded"));
   }
 
   function handleReset() {
-    if (!confirm("¿Borrar todas las respuestas? Esta acción no se puede deshacer.")) return;
+    if (!confirm(t("ui.confirmReset"))) return;
     resetForm();
   }
+
+  const otherLocale = locale === "es" ? "en" : "es";
+  const otherLabel = locale === "es" ? "EN" : "ES";
 
   return (
     <div className="min-h-screen">
       <header className="border-b border-border px-5 py-16 text-center">
         <span className="mb-4 inline-block rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-xs font-semibold tracking-wide text-accent">
-          PRD BUILDER
+          {t("ui.badge")}
         </span>
-        <h1 className="mb-6 text-3xl font-bold tracking-tight sm:text-4xl">Construye un PRD de clase mundial</h1>
+        <h1 className="mb-6 text-3xl font-bold tracking-tight sm:text-4xl">{t("ui.h1")}</h1>
         <div className="mx-auto max-w-xl rounded-xl border border-border bg-card p-6 text-left">
-          <h2 className="mb-3 text-lg font-semibold text-accent">¿Qué es un PRD?</h2>
-          <p className="mb-3 text-sm text-dim">
-            El PRD (Product Requirements Document) es el documento que define qué vas a construir, para quién y por
-            qué, antes de escribir una sola línea de código.
-          </p>
-          <p className="mb-3 text-sm text-dim">
-            Es importante porque pone a todo el equipo (ahora también a los agentes de IA) de acuerdo sobre el mismo
-            objetivo y evita construir cosas no planeadas.
-          </p>
-          <p className="mb-3 text-sm text-dim">
-            A diferencia de un PRD tradicional, pensado para que un humano implemente el producto, uno para IA está
-            pensado para que un agente pueda razonar, decidir y generar código consistente durante semanas.
-          </p>
+          <h2 className="mb-3 text-lg font-semibold text-accent">{t("ui.whatTitle")}</h2>
+          <p className="mb-3 text-sm text-dim">{t("ui.p1")}</p>
+          <p className="mb-3 text-sm text-dim">{t("ui.p2")}</p>
+          <p className="mb-3 text-sm text-dim">{t("ui.p3")}</p>
           <p className="my-4 border-l-2 border-accent pl-3.5 text-[15px] font-semibold">
-            No es una especificación.
+            {t("ui.highlightLine1")}
             <br />
-            Es el contexto permanente del proyecto.
+            {t("ui.highlightLine2")}
           </p>
-          <p className="text-sm text-dim">
-            El objetivo no es describir cada pantalla ni cada botón, sino darle al agente suficiente contexto para
-            tomar decisiones correctas incluso cuando el usuario no está presente. La implementación, la arquitectura
-            y la UI pueden evolucionar — el PRD debe ser estable en el tiempo.
-          </p>
+          <p className="text-sm text-dim">{t("ui.p4")}</p>
         </div>
       </header>
 
@@ -123,18 +124,25 @@ export default function PrdBuilder() {
             />
           </div>
           <span className="whitespace-nowrap text-xs tabular-nums text-dim">
-            {pct}% completado ({answeredCount}/{TOTAL_QUESTIONS})
+            {t("ui.pctCompleted", { pct, answered: answeredCount, total: TOTAL_QUESTIONS })}
           </span>
           <span className={`whitespace-nowrap text-xs text-accent transition-opacity ${showSaved ? "opacity-100" : "opacity-0"}`}>
-            Guardado ✓
+            {t("ui.saved")}
           </span>
+          <Link
+            href="/"
+            locale={otherLocale}
+            className="whitespace-nowrap rounded-md border border-border px-2 py-0.5 text-xs text-dim transition-colors hover:border-accent hover:text-accent"
+          >
+            {otherLabel}
+          </Link>
         </div>
       </div>
 
       <main className="mx-auto max-w-3xl px-5 py-8 pb-36">
         <div className="mb-7 rounded-xl border border-border bg-card p-5">
           <label htmlFor="productName" className="mb-1.5 block text-xs text-dim">
-            Nombre del producto
+            {t("ui.productNameLabel")}
           </label>
           <input
             id="productName"
@@ -145,15 +153,15 @@ export default function PrdBuilder() {
               flush();
               flashSaved();
             }}
-            placeholder="ej. FocusList"
+            placeholder={t("ui.productNamePlaceholder")}
             autoComplete="off"
             className="w-full rounded-lg border border-border bg-[#0d0f12] px-3 py-2.5 text-[15px] focus:border-accent focus:outline-none"
           />
         </div>
 
-        {CATEGORIES.map((cat, ci) => (
+        {categories.map((cat, ci) => (
           <CategorySection
-            key={cat.title}
+            key={ci}
             category={cat}
             categoryIndex={ci}
             answers={answers}
@@ -162,6 +170,9 @@ export default function PrdBuilder() {
             onChange={(qid, value) => setAnswers((prev) => ({ ...prev, [qid]: value }))}
             onFocusQuestion={(catIndex, qIndex) => setActiveQuestion({ categoryIndex: catIndex, questionIndex: qIndex })}
             onBlurQuestion={handleBlurQuestion}
+            examplePrefix={t("ui.examplePrefix")}
+            answerPlaceholder={t("ui.answerPlaceholder")}
+            helpAriaLabel={t("ui.helpAriaLabel")}
           />
         ))}
       </main>
@@ -172,24 +183,24 @@ export default function PrdBuilder() {
           disabled={!canDownload}
           className="rounded-xl bg-accent px-6 py-3.5 text-sm font-semibold text-[#04231a] transition-transform active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
         >
-          Descargar PRD.md
+          {t("ui.download")}
         </button>
         <button
           onClick={handleReset}
           className="rounded-xl border border-border px-6 py-3.5 text-sm font-semibold text-danger transition-transform active:scale-95"
         >
-          Reiniciar
+          {t("ui.reset")}
         </button>
         <button
           onClick={() => setIsChatOpen(true)}
           className="rounded-xl border border-accent/40 bg-accent/10 px-6 py-3.5 text-sm font-semibold text-accent transition-transform active:scale-95"
         >
-          Preguntar al coach
+          {t("ui.askCoach")}
         </button>
       </div>
 
       <footer className="border-t border-border px-5 py-10 text-center text-xs text-dim">
-        PRD Builder · genera un Markdown listo para GitHub / equipos de agentes de IA
+        {t("ui.footer")}
       </footer>
 
       {toast && (
@@ -203,6 +214,8 @@ export default function PrdBuilder() {
         onClose={() => setIsChatOpen(false)}
         activeQuestion={activeQuestion}
         answers={answers}
+        categories={categories}
+        locale={locale}
       />
     </div>
   );

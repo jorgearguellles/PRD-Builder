@@ -1,8 +1,8 @@
 "use client";
 
 import { useRef, useState, useEffect } from "react";
-import { ActiveQuestion } from "./types";
-import { CATEGORIES } from "./categories";
+import { useTranslations } from "next-intl";
+import { ActiveQuestion, Category } from "./types";
 
 interface Message {
   role: "user" | "assistant";
@@ -14,15 +14,15 @@ interface Props {
   onClose: () => void;
   activeQuestion: ActiveQuestion | null;
   answers: Record<string, string>;
+  categories: Category[];
+  locale: string;
 }
 
-export default function ChatPanel({ isOpen, onClose, activeQuestion, answers }: Props) {
+export default function ChatPanel({ isOpen, onClose, activeQuestion, answers, categories, locale }: Props) {
+  const t = useTranslations("chat");
+
   const [messages, setMessages] = useState<Message[]>([
-    {
-      role: "assistant",
-      content:
-        "Hola, soy tu coach de PRDs. Haz foco en cualquier pregunta del formulario y pregúntame lo que necesites — te doy contexto sobre esa pregunta específica.",
-    },
+    { role: "assistant", content: t("greeting") },
   ]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -33,7 +33,7 @@ export default function ChatPanel({ isOpen, onClose, activeQuestion, answers }: 
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
   }, [messages]);
 
-  const activeCategory = activeQuestion ? CATEGORIES[activeQuestion.categoryIndex] : null;
+  const activeCategory = activeQuestion ? categories[activeQuestion.categoryIndex] : null;
   const activeQ = activeCategory ? activeCategory.questions[activeQuestion!.questionIndex] : null;
 
   async function sendMessage() {
@@ -57,6 +57,7 @@ export default function ChatPanel({ isOpen, onClose, activeQuestion, answers }: 
             questionText: activeQ?.text,
             currentAnswer: activeQ ? answers[activeQ.id] : undefined,
           },
+          lang: locale,
         }),
       });
 
@@ -83,7 +84,7 @@ export default function ChatPanel({ isOpen, onClose, activeQuestion, answers }: 
         });
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Error desconocido consultando al agente.");
+      setError(err instanceof Error ? err.message : t("errorFallback"));
     } finally {
       setIsLoading(false);
     }
@@ -95,16 +96,16 @@ export default function ChatPanel({ isOpen, onClose, activeQuestion, answers }: 
     <div className="fixed inset-y-0 right-0 z-40 flex w-full max-w-sm flex-col border-l border-border bg-card shadow-2xl">
       <div className="flex items-center justify-between border-b border-border px-4 py-3">
         <div>
-          <p className="text-sm font-semibold">Coach de PRD</p>
+          <p className="text-sm font-semibold">{t("title")}</p>
           {activeQ ? (
             <p className="max-w-[260px] truncate text-xs text-dim" title={activeQ.text}>
               {activeCategory?.title} · {activeQ.text}
             </p>
           ) : (
-            <p className="text-xs text-dim">Haz foco en una pregunta para dar contexto</p>
+            <p className="text-xs text-dim">{t("focusHint")}</p>
           )}
         </div>
-        <button onClick={onClose} className="text-dim hover:text-white" aria-label="Cerrar chat">
+        <button onClick={onClose} className="text-dim hover:text-white" aria-label={t("title")}>
           ✕
         </button>
       </div>
@@ -138,7 +139,7 @@ export default function ChatPanel({ isOpen, onClose, activeQuestion, answers }: 
                 sendMessage();
               }
             }}
-            placeholder="Pregúntale al coach…"
+            placeholder={t("placeholder")}
             className="min-h-[44px] flex-1 resize-none rounded-lg border border-border bg-[#0d0f12] px-3 py-2 text-sm focus:border-accent focus:outline-none"
           />
           <button
@@ -146,7 +147,7 @@ export default function ChatPanel({ isOpen, onClose, activeQuestion, answers }: 
             disabled={isLoading || !input.trim()}
             className="rounded-lg bg-accent px-4 text-sm font-semibold text-[#04231a] disabled:opacity-40"
           >
-            {isLoading ? "…" : "Enviar"}
+            {isLoading ? "…" : t("send")}
           </button>
         </div>
       </div>
